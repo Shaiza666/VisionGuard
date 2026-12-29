@@ -1,0 +1,54 @@
+# WideResNet-50-2 on whatever device is available.
+# This is not the 8 GB laptop default. configs/default.yaml stays on ResNet-18 and CPU.
+# The 22 November 2026 measurement used this file on CPU, because CUDA was not available.
+# layer2 is 512 channels and layer3 is 1024, concatenated to 1536 after local pooling.
+
+seed: 42
+
+runtime:
+  device: auto
+  num_workers: 0
+  batch_size: 1
+
+data:
+  dataset: mvtec
+  root: datasets/mvtec
+  visa_root: datasets/visa
+  visa_split_csv: split_csv/1cls.csv
+  categories:
+    - bottle
+  image_size: 128
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+model:
+  backbone: wide_resnet50_2
+  weights: imagenet
+  layers:
+    - layer2
+    - layer3
+  neighborhood: 3
+
+memory:
+  coreset_ratio: 0.1
+  max_bank_size: 2048
+  preselect_max: 8192
+  patches_per_image: 64
+  query_chunk: 256
+  bank_chunk: 1024
+
+scoring:
+  score_neighbors: 1
+  heatmap_smooth_sigma: 0
+
+evaluation:
+  max_pixels: 2000000
+  save_examples: 4
+  image_threshold: null
+  validation_ratio: 0.2
+  threshold_policy: validation_max
+  validation_percentile: 100
+  pro_fpr_limit: 0.3
+
+output:
+  directory: reports
