@@ -1,0 +1,295 @@
+{
+  "project": "VisionGuard",
+  "category": "bottle",
+  "disclaimer": "These numbers were measured by this local run. They are not published PatchCore results and they are not calibrated probabilities.",
+  "test_images": 83,
+  "test_anomalies": 63,
+  "test_good": 20,
+  "image_metrics": {
+    "auroc": 0.9984126984126984,
+    "precision": 1.0,
+    "recall": 0.9841269841269841,
+    "f1": 0.9919999999999999,
+    "threshold": 1.5168703794479372,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 42 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          1,
+          62
+        ]
+      ],
+      "counts": {
+        "tp": 62,
+        "fp": 0,
+        "tn": 20,
+        "fn": 1
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.516870379447937,
+    "validation_images": 42,
+    "validation_percentile": 100.0
+  },
+  "pixel_metrics": {
+    "auroc": 0.9742182963781485,
+    "precision": 0.3878901259353897,
+    "recall": 0.9722712889657013,
+    "f1": 0.5545436425245076,
+    "threshold": 1.5091836452484133,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of pixel scores on the same held-out good images.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          1160446,
+          120735
+        ],
+        [
+          2182,
+          76509
+        ]
+      ],
+      "counts": {
+        "tp": 76509,
+        "fp": 120735,
+        "tn": 1160446,
+        "fn": 2182
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.509183645248413,
+    "validation_images": 42,
+    "validation_percentile": 100.0
+  },
+  "pixel_auroc_subsampled": false,
+  "pixel_count_used": 1359872,
+  "pro": {
+    "pro": 0.8664113247446589,
+    "fpr_limit": 0.3,
+    "regions": 68,
+    "ok_pixels": 1281181,
+    "connectivity": 8,
+    "normalization": "trapezoid_integral_divided_by_fpr_limit",
+    "unavailable_reason": null
+  },
+  "pro_note": "pro.pro is the area under the per-region overlap curve from FPR 0 to pro.fpr_limit, divided by that limit. Regions are 8-connected components of the ground-truth mask and contribute equally. Good test images are included. This does not use the pixel-AUROC subsample.",
+  "pixel_metrics_note": "Pixel metrics use the upsampled anomaly map and the resized ground-truth mask. If pixel_auroc_subsampled is true, pixel metrics were computed on a stratified subset and are not a full-resolution measurement.",
+  "threshold_policy": "validation_max",
+  "per_defect": {
+    "broken_large": {
+      "auroc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "threshold": 1.5168703794479372,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 42 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "counts": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 20,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.516870379447937,
+      "validation_images": 42,
+      "validation_percentile": 100.0,
+      "images": 20
+    },
+    "broken_small": {
+      "auroc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "threshold": 1.5168703794479372,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 42 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            22
+          ]
+        ],
+        "counts": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 20,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.516870379447937,
+      "validation_images": 42,
+      "validation_percentile": 100.0,
+      "images": 22
+    },
+    "contamination": {
+      "auroc": 0.9952380952380953,
+      "precision": 1.0,
+      "recall": 0.9523809523809523,
+      "f1": 0.975609756097561,
+      "threshold": 1.5168703794479372,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 42 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            1,
+            20
+          ]
+        ],
+        "counts": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 20,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.516870379447937,
+      "validation_images": 42,
+      "validation_percentile": 100.0,
+      "images": 21
+    }
+  },
+  "memory_patches": 819,
+  "image_size": 128,
+  "backbone": "wide_resnet50_2",
+  "weights": "imagenet",
+  "coreset_ratio": 0.1,
+  "seed": 42,
+  "train_images": 167,
+  "validation_image_count": 42,
+  "dataset": "mvtec",
+  "mean_image_score_by_defect": {
+    "broken_large": 2.8914363622665404,
+    "broken_small": 2.5379937399517405,
+    "contamination": 2.638235165959313,
+    "good": 1.1754158556461334
+  },
+  "heatmap_smooth_sigma": 0.0,
+  "score_neighbors": 1,
+  "example_figures": 4,
+  "figure_note": "PNG heatmaps and overlays are min-max colored per image for display. The accompanying JSON stores the raw image score.",
+  "timings": {
+    "eval_seconds": 6.1889,
+    "build_seconds": 13.3637
+  },
+  "config": {
+    "seed": 42,
+    "runtime": {
+      "device": "auto",
+      "num_workers": 0,
+      "batch_size": 1
+    },
+    "data": {
+      "dataset": "mvtec",
+      "root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "mvtec_root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "visa_root": "/agent/repos/VisionGuard/datasets/visa",
+      "visa_split_csv": "split_csv/1cls.csv",
+      "categories": [
+        "bottle"
+      ],
+      "image_size": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "model": {
+      "backbone": "wide_resnet50_2",
+      "weights": "imagenet",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighborhood": 3
+    },
+    "memory": {
+      "coreset_ratio": 0.1,
+      "max_bank_size": 2048,
+      "preselect_max": 8192,
+      "patches_per_image": 64,
+      "query_chunk": 256,
+      "bank_chunk": 1024
+    },
+    "scoring": {
+      "score_neighbors": 1,
+      "heatmap_smooth_sigma": 0.0
+    },
+    "evaluation": {
+      "max_pixels": 2000000,
+      "save_examples": 4,
+      "image_threshold": null,
+      "pro_fpr_limit": 0.3,
+      "validation_ratio": 0.2,
+      "threshold_policy": "validation_max",
+      "validation_percentile": 100.0
+    },
+    "output": {
+      "directory": "/agent/repos/VisionGuard/reports/comparisons/wrn50_coreset0p1/runs/wide_resnet50_2__coreset_0p1__bottle"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) Processor",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "device": "cpu"
+  }
+}

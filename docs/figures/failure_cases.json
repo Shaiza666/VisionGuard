@@ -1,0 +1,28 @@
+[
+  {
+    "category": "screw",
+    "backbone": "resnet18",
+    "defect_type": "manipulated_front",
+    "file": "001.png",
+    "image_score": 1.6288915872573853,
+    "validation_threshold": 2.030819416046143,
+    "map_min": 0.49117913842201233,
+    "map_max": 1.6155492067337036,
+    "false_negatives": 110,
+    "test_anomalies": 119,
+    "stem": "screw_manipulated_front_001_miss"
+  },
+  {
+    "category": "grid",
+    "backbone": "resnet18",
+    "defect_type": "broken",
+    "file": "004.png",
+    "image_score": 1.4759448766708374,
+    "validation_threshold": 1.8256683349609377,
+    "map_min": 0.687067985534668,
+    "map_max": 1.4518890380859375,
+    "false_negatives": 49,
+    "test_anomalies": 57,
+    "stem": "grid_broken_004_miss"
+  }
+]

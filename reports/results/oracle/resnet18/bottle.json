@@ -1,0 +1,286 @@
+{
+  "project": "VisionGuard",
+  "category": "bottle",
+  "disclaimer": "These numbers were measured by this local run. They are not published PatchCore results and they are not calibrated probabilities.",
+  "test_images": 83,
+  "test_anomalies": 63,
+  "test_good": 20,
+  "image_metrics": {
+    "auroc": 0.9952380952380953,
+    "precision": 0.9841269841269841,
+    "recall": 0.9841269841269841,
+    "f1": 0.9841269841269841,
+    "threshold": 1.4616931676864624,
+    "threshold_source": "f1_max_on_this_split",
+    "threshold_note": "The threshold maximizes F1 on the same labels used for the report. It is an optimistic oracle summary, not a threshold chosen on held-out data.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          19,
+          1
+        ],
+        [
+          1,
+          62
+        ]
+      ],
+      "counts": {
+        "tp": 62,
+        "fp": 1,
+        "tn": 19,
+        "fn": 1
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": null
+  },
+  "pixel_metrics": {
+    "auroc": 0.9716805428773514,
+    "precision": 0.5506175700001782,
+    "recall": 0.785185091052344,
+    "f1": 0.6473062518006338,
+    "threshold": 1.8706603050231934,
+    "threshold_source": "f1_max_on_this_split",
+    "threshold_note": "The threshold maximizes F1 on the same labels used for the report. It is an optimistic oracle summary, not a threshold chosen on held-out data.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          1230754,
+          50427
+        ],
+        [
+          16904,
+          61787
+        ]
+      ],
+      "counts": {
+        "tp": 61787,
+        "fp": 50427,
+        "tn": 1230754,
+        "fn": 16904
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": null
+  },
+  "pixel_auroc_subsampled": false,
+  "pixel_count_used": 1359872,
+  "pro": {
+    "pro": 0.8570088195028097,
+    "fpr_limit": 0.3,
+    "regions": 68,
+    "ok_pixels": 1281181,
+    "connectivity": 8,
+    "normalization": "trapezoid_integral_divided_by_fpr_limit",
+    "unavailable_reason": null
+  },
+  "pro_note": "pro.pro is the area under the per-region overlap curve from FPR 0 to pro.fpr_limit, divided by that limit. Regions are 8-connected components of the ground-truth mask and contribute equally. Good test images are included. This does not use the pixel-AUROC subsample.",
+  "pixel_metrics_note": "Pixel metrics use the upsampled anomaly map and the resized ground-truth mask. If pixel_auroc_subsampled is true, pixel metrics were computed on a stratified subset and are not a full-resolution measurement.",
+  "threshold_policy": "oracle_f1_on_test",
+  "per_defect": {
+    "broken_large": {
+      "auroc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "threshold": 2.4693236351013184,
+      "threshold_source": "f1_max_on_this_split",
+      "threshold_note": "The threshold maximizes F1 on the same labels used for the report. It is an optimistic oracle summary, not a threshold chosen on held-out data.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "counts": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 20,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": null,
+      "images": 20
+    },
+    "broken_small": {
+      "auroc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "threshold": 1.9097232818603516,
+      "threshold_source": "f1_max_on_this_split",
+      "threshold_note": "The threshold maximizes F1 on the same labels used for the report. It is an optimistic oracle summary, not a threshold chosen on held-out data.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            22
+          ]
+        ],
+        "counts": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 20,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": null,
+      "images": 22
+    },
+    "contamination": {
+      "auroc": 0.9857142857142858,
+      "precision": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "f1": 0.9523809523809523,
+      "threshold": 1.4616931676864624,
+      "threshold_source": "f1_max_on_this_split",
+      "threshold_note": "The threshold maximizes F1 on the same labels used for the report. It is an optimistic oracle summary, not a threshold chosen on held-out data.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            19,
+            1
+          ],
+          [
+            1,
+            20
+          ]
+        ],
+        "counts": {
+          "tp": 20,
+          "fp": 1,
+          "tn": 19,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": null,
+      "images": 21
+    }
+  },
+  "memory_patches": 819,
+  "image_size": 128,
+  "backbone": "resnet18",
+  "weights": "imagenet",
+  "coreset_ratio": 0.1,
+  "seed": 42,
+  "train_images": 167,
+  "validation_image_count": 42,
+  "dataset": "mvtec",
+  "mean_image_score_by_defect": {
+    "broken_large": 3.013559567928314,
+    "broken_small": 2.5969930453733965,
+    "contamination": 2.6182377281643094,
+    "good": 1.1726387977600097
+  },
+  "heatmap_smooth_sigma": 0.0,
+  "score_neighbors": 1,
+  "example_figures": 4,
+  "figure_note": "PNG heatmaps and overlays are min-max colored per image for display. The accompanying JSON stores the raw image score.",
+  "timings": {
+    "eval_seconds": 9.6807,
+    "build_seconds": 5.1668
+  },
+  "config": {
+    "seed": 42,
+    "runtime": {
+      "device": "cpu",
+      "num_workers": 0,
+      "batch_size": 1
+    },
+    "data": {
+      "dataset": "mvtec",
+      "root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "mvtec_root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "visa_root": "/agent/repos/VisionGuard/datasets/visa",
+      "visa_split_csv": "split_csv/1cls.csv",
+      "categories": [
+        "bottle",
+        "hazelnut"
+      ],
+      "image_size": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "model": {
+      "backbone": "resnet18",
+      "weights": "imagenet",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighborhood": 3
+    },
+    "memory": {
+      "coreset_ratio": 0.1,
+      "max_bank_size": 2048,
+      "preselect_max": 8192,
+      "patches_per_image": 64,
+      "query_chunk": 256,
+      "bank_chunk": 1024
+    },
+    "scoring": {
+      "score_neighbors": 1,
+      "heatmap_smooth_sigma": 0.0
+    },
+    "evaluation": {
+      "max_pixels": 2000000,
+      "save_examples": 4,
+      "image_threshold": null,
+      "pro_fpr_limit": 0.3,
+      "validation_ratio": 0.2,
+      "threshold_policy": "oracle_f1_on_test",
+      "validation_percentile": 100.0
+    },
+    "output": {
+      "directory": "/agent/repos/VisionGuard/reports/comparisons/oracle/resnet18__bottle"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) Processor",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "device": "cpu"
+  }
+}

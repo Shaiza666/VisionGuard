@@ -1,0 +1,887 @@
+{
+  "project": "VisionGuard",
+  "category": "candle",
+  "disclaimer": "These numbers were measured by this local run. They are not published PatchCore results and they are not calibrated probabilities.",
+  "test_images": 200,
+  "test_anomalies": 100,
+  "test_good": 100,
+  "image_metrics": {
+    "auroc": 0.8447,
+    "precision": 1.0,
+    "recall": 0.04,
+    "f1": 0.07692307692307693,
+    "threshold": 1.8259102106094363,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "counts": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 100,
+        "fn": 96
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.825910210609436,
+    "validation_images": 180,
+    "validation_percentile": 100.0
+  },
+  "pixel_metrics": {
+    "auroc": 0.9437928602249203,
+    "precision": 0.2644415917843389,
+    "recall": 0.076951811729548,
+    "f1": 0.11921296296296295,
+    "threshold": 1.8103203773498537,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of pixel scores on the same held-out good images.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          1996750,
+          573
+        ],
+        [
+          2471,
+          206
+        ]
+      ],
+      "counts": {
+        "tp": 206,
+        "fp": 573,
+        "tn": 1996750,
+        "fn": 2471
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.8103203773498535,
+    "validation_images": 180,
+    "validation_percentile": 100.0
+  },
+  "pixel_auroc_subsampled": true,
+  "pixel_count_used": 2000000,
+  "pro": {
+    "pro": 0.8013538335413137,
+    "fpr_limit": 0.3,
+    "regions": 186,
+    "ok_pixels": 3272414,
+    "connectivity": 8,
+    "normalization": "trapezoid_integral_divided_by_fpr_limit",
+    "unavailable_reason": null
+  },
+  "pro_note": "pro.pro is the area under the per-region overlap curve from FPR 0 to pro.fpr_limit, divided by that limit. Regions are 8-connected components of the ground-truth mask and contribute equally. Good test images are included. This does not use the pixel-AUROC subsample.",
+  "pixel_metrics_note": "Pixel metrics use the upsampled anomaly map and the resized ground-truth mask. If pixel_auroc_subsampled is true, pixel metrics were computed on a stratified subset and are not a full-resolution measurement.",
+  "threshold_policy": "validation_max",
+  "per_defect": {
+    "chunk of wax missing": {
+      "auroc": 0.9191666666666667,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            12,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 12
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 12
+    },
+    "chunk of wax missing,damaged corner of packaging,different colour spot": {
+      "auroc": 0.96,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "chunk of wax missing,different colour spot": {
+      "auroc": 0.97,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "chunk of wax missing,foreign particals on candle": {
+      "auroc": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "damaged corner of packaging": {
+      "auroc": 0.6944444444444444,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            18,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 18
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 18
+    },
+    "damaged corner of packaging,different colour spot": {
+      "auroc": 0.39,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "damaged corner of packaging,different colour spot,other": {
+      "auroc": 0.96,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "damaged corner of packaging,extra wax in candle": {
+      "auroc": 0.97,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "damaged corner of packaging,foreign particals on candle": {
+      "auroc": 0.83,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 2
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 2
+    },
+    "damaged corner of packaging,weird candle wick": {
+      "auroc": 0.91,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "different colour spot": {
+      "auroc": 0.7466666666666667,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 15
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 15
+    },
+    "different colour spot,foreign particals on candle": {
+      "auroc": 0.62,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "different colour spot,wax melded out of the candle": {
+      "auroc": 0.99,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "extra wax in candle": {
+      "auroc": 0.9022222222222223,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "counts": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 100,
+          "fn": 6
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 9
+    },
+    "foreign particals on candle": {
+      "auroc": 0.9541666666666667,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            12,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 12
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 12
+    },
+    "foreign particals on candle,wax melded out of the candle": {
+      "auroc": 1.0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "wax melded out of the candle": {
+      "auroc": 0.9525,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            12,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 12
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 12
+    },
+    "weird candle wick": {
+      "auroc": 0.8466666666666667,
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "f1": 0.19999999999999998,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 100,
+          "fn": 8
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 9
+    },
+    "weird candle wick,different colour spot": {
+      "auroc": 0.69,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.8259102106094363,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 180 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            100,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 100,
+          "fn": 1
+        }
+      },
+      "unavailable_reason": "Precision and F1 are undefined because no sample was predicted anomalous at this threshold.",
+      "threshold_reference": 1.825910210609436,
+      "validation_images": 180,
+      "validation_percentile": 100.0,
+      "images": 1
+    }
+  },
+  "memory_patches": 819,
+  "image_size": 128,
+  "backbone": "resnet18",
+  "weights": "imagenet",
+  "coreset_ratio": 0.1,
+  "seed": 42,
+  "train_images": 720,
+  "validation_image_count": 180,
+  "dataset": "visa",
+  "mean_image_score_by_defect": {
+    "chunk of wax missing": 1.367862989505132,
+    "chunk of wax missing,damaged corner of packaging,different colour spot": 1.3155685663223267,
+    "chunk of wax missing,different colour spot": 1.3862193822860718,
+    "chunk of wax missing,foreign particals on candle": 1.701285719871521,
+    "damaged corner of packaging": 1.1146441863642798,
+    "damaged corner of packaging,different colour spot": 0.9772809743881226,
+    "damaged corner of packaging,different colour spot,other": 1.323215126991272,
+    "damaged corner of packaging,extra wax in candle": 1.360641360282898,
+    "damaged corner of packaging,foreign particals on candle": 1.2114617228507996,
+    "damaged corner of packaging,weird candle wick": 1.1967127323150635,
+    "different colour spot": 1.1139203866322835,
+    "different colour spot,foreign particals on candle": 1.03367280960083,
+    "different colour spot,wax melded out of the candle": 1.5216586589813232,
+    "extra wax in candle": 1.5883130100038316,
+    "foreign particals on candle": 1.3856985171635945,
+    "foreign particals on candle,wax melded out of the candle": 1.7808173894882202,
+    "good": 1.0305372661352157,
+    "wax melded out of the candle": 1.3709639807542164,
+    "weird candle wick": 1.3460287319289312,
+    "weird candle wick,different colour spot": 1.0465543270111084
+  },
+  "heatmap_smooth_sigma": 0.0,
+  "score_neighbors": 1,
+  "example_figures": 4,
+  "figure_note": "PNG heatmaps and overlays are min-max colored per image for display. The accompanying JSON stores the raw image score.",
+  "timings": {
+    "eval_seconds": 7.0513,
+    "build_seconds": 10.2997
+  },
+  "config": {
+    "seed": 42,
+    "runtime": {
+      "device": "cpu",
+      "num_workers": 0,
+      "batch_size": 1
+    },
+    "data": {
+      "dataset": "visa",
+      "root": "/agent/repos/VisionGuard/datasets/visa",
+      "mvtec_root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "visa_root": "/agent/repos/VisionGuard/datasets/visa",
+      "visa_split_csv": "split_csv/1cls.csv",
+      "categories": [
+        "candle"
+      ],
+      "image_size": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "model": {
+      "backbone": "resnet18",
+      "weights": "imagenet",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighborhood": 3
+    },
+    "memory": {
+      "coreset_ratio": 0.1,
+      "max_bank_size": 2048,
+      "preselect_max": 8192,
+      "patches_per_image": 64,
+      "query_chunk": 256,
+      "bank_chunk": 1024
+    },
+    "scoring": {
+      "score_neighbors": 1,
+      "heatmap_smooth_sigma": 0.0
+    },
+    "evaluation": {
+      "max_pixels": 2000000,
+      "save_examples": 4,
+      "image_threshold": null,
+      "pro_fpr_limit": 0.3,
+      "validation_ratio": 0.2,
+      "threshold_policy": "validation_max",
+      "validation_percentile": 100.0
+    },
+    "output": {
+      "directory": "/agent/repos/VisionGuard/reports/comparisons/visa_resnet18/runs/resnet18__coreset_0p1__candle"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) Processor",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "device": "cpu"
+  }
+}

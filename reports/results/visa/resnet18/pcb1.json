@@ -1,0 +1,517 @@
+{
+  "project": "VisionGuard",
+  "category": "pcb1",
+  "disclaimer": "These numbers were measured by this local run. They are not published PatchCore results and they are not calibrated probabilities.",
+  "test_images": 200,
+  "test_anomalies": 100,
+  "test_good": 100,
+  "image_metrics": {
+    "auroc": 0.8591,
+    "precision": 0.9090909090909091,
+    "recall": 0.3,
+    "f1": 0.4511278195488722,
+    "threshold": 1.7842328548431399,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          97,
+          3
+        ],
+        [
+          70,
+          30
+        ]
+      ],
+      "counts": {
+        "tp": 30,
+        "fp": 3,
+        "tn": 97,
+        "fn": 70
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.7842328548431396,
+    "validation_images": 181,
+    "validation_percentile": 100.0
+  },
+  "pixel_metrics": {
+    "auroc": 0.9760461577050122,
+    "precision": 0.4028910050010276,
+    "recall": 0.6336601659303954,
+    "f1": 0.4925873188709272,
+    "threshold": 1.7359517812728884,
+    "threshold_source": "validation_good_holdout",
+    "threshold_note": "The threshold is the next floating-point value above the 100th percentile of pixel scores on the same held-out good images.",
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "anomaly"
+      ],
+      "matrix": [
+        [
+          1982003,
+          8716
+        ],
+        [
+          3400,
+          5881
+        ]
+      ],
+      "counts": {
+        "tp": 5881,
+        "fp": 8716,
+        "tn": 1982003,
+        "fn": 3400
+      }
+    },
+    "unavailable_reason": null,
+    "threshold_reference": 1.7359517812728882,
+    "validation_images": 181,
+    "validation_percentile": 100.0
+  },
+  "pixel_auroc_subsampled": true,
+  "pixel_count_used": 2000000,
+  "pro": {
+    "pro": 0.6790832643524887,
+    "fpr_limit": 0.3,
+    "regions": 259,
+    "ok_pixels": 3261594,
+    "connectivity": 8,
+    "normalization": "trapezoid_integral_divided_by_fpr_limit",
+    "unavailable_reason": null
+  },
+  "pro_note": "pro.pro is the area under the per-region overlap curve from FPR 0 to pro.fpr_limit, divided by that limit. Regions are 8-connected components of the ground-truth mask and contribute equally. Good test images are included. This does not use the pixel-AUROC subsample.",
+  "pixel_metrics_note": "Pixel metrics use the upsampled anomaly map and the resized ground-truth mask. If pixel_auroc_subsampled is true, pixel metrics were computed on a stratified subset and are not a full-resolution measurement.",
+  "threshold_policy": "validation_max",
+  "per_defect": {
+    "bent": {
+      "auroc": 0.9478571428571428,
+      "precision": 0.7272727272727273,
+      "recall": 0.5714285714285714,
+      "f1": 0.64,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "counts": {
+          "tp": 8,
+          "fp": 3,
+          "tn": 97,
+          "fn": 6
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 14
+    },
+    "bent,melt": {
+      "auroc": 0.99,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 97,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "melt": {
+      "auroc": 0.7893478260869565,
+      "precision": 0.6666666666666666,
+      "recall": 0.13043478260869565,
+      "f1": 0.21818181818181817,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            40,
+            6
+          ]
+        ],
+        "counts": {
+          "tp": 6,
+          "fp": 3,
+          "tn": 97,
+          "fn": 40
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 46
+    },
+    "melt,missing": {
+      "auroc": 0.99,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 97,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "melt,scratch": {
+      "auroc": 0.916,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "counts": {
+          "tp": 0,
+          "fp": 3,
+          "tn": 97,
+          "fn": 5
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 5
+    },
+    "melt,scratch,missing": {
+      "auroc": 1.0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 97,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 1
+    },
+    "missing": {
+      "auroc": 0.9270588235294117,
+      "precision": 0.7857142857142857,
+      "recall": 0.6470588235294118,
+      "f1": 0.7096774193548386,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            6,
+            11
+          ]
+        ],
+        "counts": {
+          "tp": 11,
+          "fp": 3,
+          "tn": 97,
+          "fn": 6
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 17
+    },
+    "scratch": {
+      "auroc": 0.8578571428571429,
+      "precision": 0.25,
+      "recall": 0.07142857142857142,
+      "f1": 0.11111111111111112,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 97,
+          "fn": 13
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 14
+    },
+    "scratch,missing": {
+      "auroc": 1.0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "threshold": 1.7842328548431399,
+      "threshold_source": "validation_good_holdout",
+      "threshold_note": "The threshold is the next floating-point value above the 100th percentile of image scores on 181 good images held out of the memory bank. Those images were not used to build the bank and were not taken from the test split.",
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "anomaly"
+        ],
+        "matrix": [
+          [
+            97,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "counts": {
+          "tp": 1,
+          "fp": 3,
+          "tn": 97,
+          "fn": 0
+        }
+      },
+      "unavailable_reason": null,
+      "threshold_reference": 1.7842328548431396,
+      "validation_images": 181,
+      "validation_percentile": 100.0,
+      "images": 1
+    }
+  },
+  "memory_patches": 819,
+  "image_size": 128,
+  "backbone": "resnet18",
+  "weights": "imagenet",
+  "coreset_ratio": 0.1,
+  "seed": 42,
+  "train_images": 723,
+  "validation_image_count": 181,
+  "dataset": "visa",
+  "mean_image_score_by_defect": {
+    "bent": 1.8421919345855713,
+    "bent,melt": 1.9453394412994385,
+    "good": 1.4843875193595886,
+    "melt": 1.6144225208655647,
+    "melt,missing": 1.9257228374481201,
+    "melt,scratch": 1.675481128692627,
+    "melt,scratch,missing": 2.660794258117676,
+    "missing": 2.3183132269803215,
+    "scratch": 1.6388585482324873,
+    "scratch,missing": 2.323220729827881
+  },
+  "heatmap_smooth_sigma": 0.0,
+  "score_neighbors": 1,
+  "example_figures": 4,
+  "figure_note": "PNG heatmaps and overlays are min-max colored per image for display. The accompanying JSON stores the raw image score.",
+  "timings": {
+    "eval_seconds": 7.4279,
+    "build_seconds": 10.6936
+  },
+  "config": {
+    "seed": 42,
+    "runtime": {
+      "device": "cpu",
+      "num_workers": 0,
+      "batch_size": 1
+    },
+    "data": {
+      "dataset": "visa",
+      "root": "/agent/repos/VisionGuard/datasets/visa",
+      "mvtec_root": "/agent/repos/VisionGuard/datasets/mvtec",
+      "visa_root": "/agent/repos/VisionGuard/datasets/visa",
+      "visa_split_csv": "split_csv/1cls.csv",
+      "categories": [
+        "pcb1"
+      ],
+      "image_size": 128,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "model": {
+      "backbone": "resnet18",
+      "weights": "imagenet",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "neighborhood": 3
+    },
+    "memory": {
+      "coreset_ratio": 0.1,
+      "max_bank_size": 2048,
+      "preselect_max": 8192,
+      "patches_per_image": 64,
+      "query_chunk": 256,
+      "bank_chunk": 1024
+    },
+    "scoring": {
+      "score_neighbors": 1,
+      "heatmap_smooth_sigma": 0.0
+    },
+    "evaluation": {
+      "max_pixels": 2000000,
+      "save_examples": 4,
+      "image_threshold": null,
+      "pro_fpr_limit": 0.3,
+      "validation_ratio": 0.2,
+      "threshold_policy": "validation_max",
+      "validation_percentile": 100.0
+    },
+    "output": {
+      "directory": "/agent/repos/VisionGuard/reports/comparisons/visa_resnet18/runs/resnet18__coreset_0p1__pcb1"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) Processor",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "device": "cpu"
+  }
+}
